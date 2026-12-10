@@ -1,0 +1,24 @@
+name = "lonely_runner_classification"
+version = "0.1.0"
+defaultTargets = ["LonelyRunner", "Reduction", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Theorem 1 (paired insertions): `LonelyRunner.tight_iff_gcd`.
+[[lean_lib]]
+name = "LonelyRunner"
+
+# Theorem 2 (arbitrary insertions, 256 r ≤ N): `Reduction.classification`.
+[[lean_lib]]
+name = "Reduction"
+
+# The statement of record, importing only Mathlib.
+[[lean_lib]]
+name = "Challenge"
+
+# The proved statement, importing the two libraries above.
+[[lean_lib]]
+name = "Solution"
