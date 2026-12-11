@@ -5,6 +5,11 @@ public import Mathlib
 /-!
 # Tight lonely runner sets near the consecutive speeds
 
+**AI-assisted work.** The mathematics and all the Lean code in this repository
+were written by AI agents (Anthropic's Claude and OpenAI's Codex) directed by
+the author. No human mathematician has refereed the statements or the proofs.
+`README.md` and `formalization.yaml` give the details, sources and prior work.
+
 `N ≥ 2` runners move on a circular track of length 1. One is at rest; the other
 `N - 1` have distinct positive integer speeds, forming the set `V`. Write `‖x‖`
 for the distance from `x` to the nearest integer, and
@@ -25,10 +30,7 @@ If `256 r ≤ N`, then
 (G): every hole `N - d` has a partner `k (N - d)` in `V` with `k ≥ 2` and
 `2 k d < N`, and `gcd(F, N - d) > 1` for every integer `d ≤ F < k d`.
 
-So in this range the lonely runner bound holds for the runner at rest, and
-equality is decided by a finite gcd test. The inserted speeds may be
-arbitrarily large, and `r` may grow with `N`. Nothing is claimed for
-`N < 256 r`, and nothing about the conjecture in general.
+The inserted speeds may be arbitrarily large, and `r` may grow with `N`.
 
 Degenerate cases. For `r = 0` the set is `{1, …, N - 1}`, (G) holds vacuously
 and the theorem gives the classical fact that it is tight. For `N < 256` the
@@ -39,12 +41,14 @@ real `t`; the speeds are integers, so this is the same as `t ∈ [0, 1]`.
 
 A separate and much shorter criterion for speeds below `2N`. Let `V` be a set of
 `N - 1` positive integers, not `{1, …, N - 1}`, all at most `M`. If there are
-primes `p < q < 2N` with `N + ⌊M/2⌋ ≤ p`, then `V` is strict. It has no
-restriction on the number of changed speeds. Its proof is independent of the
-main statement.
+primes `p < q < 2N` with `N + ⌊M/2⌋ ≤ p`, then `V` is strict. Its proof is
+independent of the main statement, and it has no condition on `r`.
 
-Sources, prior work and the production of the proofs are described in
-`README.md` and `formalization.yaml`.
+## Scope
+
+The classification requires `256 r ≤ N`. The two-prime criterion can also prove
+strictness outside that range. Nothing is claimed about the conjecture in
+general.
 -/
 
 @[expose] public section

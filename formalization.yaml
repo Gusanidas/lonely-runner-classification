@@ -4,33 +4,33 @@ version: "v0.4"
 project:
   name: "Tight lonely runner sets near the consecutive speeds: classification when 256 r <= N"
   description: >-
-    A Lean 4 and Mathlib proof of a classification of tight instances of the
-    lonely runner problem. One of N runners is at rest and the other N - 1 have
-    distinct positive integer speeds, forming a set V. Let L(V) be the maximum
-    over real t of the minimum over v in V of the distance from v t to the
-    nearest integer. The lonely runner conjecture, for the runner at rest, says
-    L(V) >= 1/N; V is tight if L(V) = 1/N and strict if L(V) > 1/N.
-    Main theorem (Reduction.classification): let V be {1, ..., N-1} with r
-    speeds removed and r arbitrary integers >= N inserted, with 256 r <= N. Then
-    V is tight if and only if every removed speed N - d has a partner k (N - d)
-    in V with k >= 2 and 2 k d < N such that gcd(F, N - d) > 1 for every integer
-    d <= F < k d; every other such V is strict. So in this range the lonely
-    runner bound holds for the runner at rest, and equality is decided by a
-    finite gcd test.
-    That the gcd condition is sufficient is a theorem of Goddyn and Wong
-    (2006). The case r = 1 is contained in a theorem of Zhang (2026). The case
-    r = 2 overlaps a classification stated by Silver (2026). New here are the
-    converse and the strictness of all other sets for r >= 3 and for r growing
-    with N, and a formal proof.
-    A second, elementary statement (Reduction.strict_of_two_primes): a set of
-    N - 1 positive integers other than {1, ..., N-1}, all at most M, is strict
-    whenever there are primes p < q < 2N with N + floor(M/2) <= p. For large N
-    this is weaker than theorems of Bohman and Peng and of Pomerance; it is
+    AI-assisted: the mathematics, the Lean proofs and this text were written
+    by AI agents (Anthropic's Claude and OpenAI's Codex) directed by the
+    author. No human mathematician has refereed them.
+    Setting: one of N runners is at rest and the other N - 1 have distinct
+    positive integer speeds, forming a set V. L(V) is the maximum over real t
+    of the minimum over v in V of the distance from v t to the nearest integer.
+    The lonely runner conjecture, for the runner at rest, says L(V) >= 1/N; V
+    is tight if L(V) = 1/N and strict if L(V) > 1/N.
+    Classification (Reduction.classification): let V be {1, ..., N-1} with r
+    speeds removed and r arbitrary integers >= N inserted, with 256 r <= N.
+    Then V is tight if and only if every removed speed N - d has a partner
+    k (N - d) in V with k >= 2 and 2 k d < N such that gcd(F, N - d) > 1 for
+    every integer d <= F < k d; every other such V is strict.
+    Sufficiency of the gcd condition is a theorem of Goddyn and Wong (2006).
+    The case r = 1 is contained in a theorem of Zhang (2026), and r = 2
+    overlaps a classification stated by Silver (2026). New here: the converse
+    and the strictness of all other sets for r >= 3 and for r growing with N,
+    and a formal proof.
+    Two-prime criterion (Reduction.strict_of_two_primes): a set of N - 1
+    positive integers other than {1, ..., N-1}, all at most M, is strict
+    whenever there are primes p < q < 2N with N + floor(M/2) <= p. It is
+    independent of the classification and has no condition on r. For large N
+    it is weaker than theorems of Bohman and Peng and of Pomerance; it is
     explicit for every N.
-    Nothing is claimed for N < 256 r, and nothing about the lonely runner
-    conjecture in general. Produced with AI assistance: the mathematics and the
-    Lean proofs were written by AI agents (Anthropic's Claude and OpenAI's
-    Codex) directed by the author.
+    Scope: the classification requires 256 r <= N; the two-prime criterion
+    can also prove strictness outside that range. Nothing is claimed about
+    the lonely runner conjecture in general.
   authors:
     - "Alejandro Alvarez"
   responsible_maintainers:
@@ -53,10 +53,10 @@ sources:
     relationship: "other"
     note: >-
       Both compared statements are first presented by this formalization. The
-      draft that the main proof follows is unpublished and is not part of this
-      repository; README.md outlines the argument and lists where the Lean
-      proof departs from it. The entries below are prior work on the same
-      problem. README.md states for each of them what it already contains.
+      draft that the main proof follows is unpublished and is not in this
+      repository; README.md outlines the argument and where the Lean proof
+      departs from it. The entries below are prior work; README.md states
+      what each already contains.
   - title: "Tight instances of the lonely runner"
     authors: ["Luis Goddyn", "Erick B. Wong"]
     id: "https://doi.org/10.5281/zenodo.8275490"
@@ -65,12 +65,11 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Theorem 3.1 proves that the gcd condition is sufficient for tightness
-      for any number of speeds replaced by multiples, so the implication from
-      (G) to tightness is a special case of it, reproved here. Theorem 2.3 is an
-      equivalence for one speed replaced by a multiple. The paper names a
-      converse under a bound on the number of accelerated runners as open; the
-      main theorem is a converse of that kind.
+      Theorem 3.1: the gcd condition is sufficient for tightness for any
+      number of speeds replaced by multiples, so "(G) implies tight" is a
+      special case, reproved here. Theorem 2.3 is an equivalence for one
+      replaced speed. The paper names a converse under a bound on the number
+      of accelerated runners as open; the classification is such a converse.
   - title: "Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds"
     authors: ["Yuhan Zhang"]
     id: "https://arxiv.org/abs/2608.13599v3"
@@ -80,11 +79,10 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Theorem 1.2 classifies the tight sets with one replaced speed for every
-      N >= 4, which contains the case r = 1 of the main theorem. For two
-      replaced speeds the paper has partial results and a finite census, and
-      for three or more it has no theorem. In the range 256 r <= N the main
-      theorem bears on Questions 8.2 and 8.3, and implies the statement of
-      Question 8.4 for N >= 256 only.
+      N >= 4, which contains the case r = 1 of the classification. For two
+      replaced speeds the paper has partial results and a finite census, for
+      three or more no theorem. When 256 r <= N the classification bears on
+      Questions 8.2 and 8.3, and implies Question 8.4 for N >= 256 only.
   - title: "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners"
     authors: ["David H. Silver"]
     id: "https://doi.org/10.5281/zenodo.24641893"
@@ -95,14 +93,13 @@ sources:
     note: >-
       Theorem G3 states a classification of the tight sets with two replaced
       speeds: complete for every N when the smaller removed speed is at most
-      (N-1)/2, and complete for N <= 510,510 when both removed speeds are
-      larger. The case r = 2 of the main theorem overlaps it; what the main
-      theorem adds there is the gcd condition for the smaller removed speed
-      when N > 510,510, and a formal proof for N >= 512. Theorems G2 and G3 are
-      not part of that paper's Lean development and were not verified by us.
-      Corollary G1.1, proved in Lean, settles Question 8.4 for every N. The
-      prime reflection theorem is a non-strict relative of the second
-      statement.
+      (N-1)/2, and for N <= 510,510 otherwise. The case r = 2 of the
+      classification overlaps it, and adds the gcd condition for the smaller
+      removed speed when N > 510,510 and a formal proof for N >= 512.
+      Theorems G2 and G3 are not in that paper's Lean development and were
+      not verified by us. Corollary G1.1, proved in Lean, settles Question 8.4
+      for every N. The prime reflection theorem is a non-strict relative of
+      the two-prime criterion.
   - title: "Coprime mappings and lonely runners"
     authors: ["Tom Bohman", "Fei Peng"]
     id: "https://arxiv.org/abs/2109.09860"
@@ -113,8 +110,8 @@ sources:
     note: >-
       Strictness for all sufficiently large n when the largest speed is at most
       2n - exp(C (log log n)^2), with unspecified constants (n counts moving
-      runners). The second statement uses the same two kinds of time as this
-      proof. It reaches less far for large N and is explicit for every N.
+      runners). The two-prime criterion uses the same two kinds of time. It
+      reaches less far for large N and is explicit for every N.
   - title: "Coprime matchings"
     authors: ["Carl Pomerance"]
     id: "https://arxiv.org/abs/2111.07157"
@@ -141,22 +138,22 @@ related_formalizations:
     note: >-
       D. H. Silver's Lean development on the lonely runner conjecture (source:
       https://github.com/silverdavi/lonely-runner-palomar). No code is shared.
-      Its theorem zhang_question_8_4 holds for every N and covers the one
-      corollary of the main theorem named in README.md as not new. It has no
-      statement on sets with two or more replaced speeds.
+      Its theorem zhang_question_8_4 holds for every N and covers the
+      corollary named in README.md as not new. It has no statement on sets
+      with two or more replaced speeds.
 
 status:
   scope: >-
-    Two compared statements, both proved: Reduction.classification (the
-    classification for 256 r <= N) and Reduction.strict_of_two_primes (the
-    two-prime criterion). The proof of the first includes the paired case for
-    any number of replaced speeds, LonelyRunner.tight_iff_gcd, which is not a
-    compared statement. Not formalized and not claimed: any case with
-    N < 256 r, including the draft's classification of two or three replaced
-    speeds at every N; optimality of the constant 256; the lonely runner
-    conjecture in general. The proofs use no result from the literature that is
-    not in Mathlib: the prime estimates the argument needs are proved in the
-    repository.
+    Two compared statements, both proved: Reduction.classification (for
+    256 r <= N) and Reduction.strict_of_two_primes (the two-prime criterion,
+    which has no condition on r). The proof of the first includes the paired
+    case for any number of replaced speeds, LonelyRunner.tight_iff_gcd, which
+    is not a compared statement. Not formalized and not claimed: the
+    classification when N < 256 r, including the draft's treatment of two or
+    three replaced speeds at every N; optimality of the constant 256; the
+    lonely runner conjecture in general. The proofs use no result from the
+    literature that is not in Mathlib: the prime estimates they need are
+    proved in the repository.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -205,16 +202,15 @@ automation:
       tool_setup: >-
         Merging the two source packages into this repository, converting the
         files to Lean's module system, and writing Challenge.lean,
-        Solution.lean and the metadata.
+        Solution.lean, the README and the metadata.
   spend_usd: "not tracked"
   notes: >-
-    Produced with AI assistance. The mathematics and the Lean proofs were
+    AI-assisted work. The mathematics, the Lean proofs and the prose were
     written by AI agents of two systems (Anthropic's Claude and OpenAI's
     Codex), directed by the author. No human wrote the proofs or checked them
-    line by line.
-    The correspondence between the Lean statement and the draft's statement
-    was checked by two separate AI sessions. Prior work was read at the source
-    by an AI agent on 10 December 2026.
+    line by line. Two separate AI sessions checked the Lean statement against
+    the draft's statement. Prior work was read at the source by an AI agent
+    on 10 December 2026.
 
 fidelity:
   divergences: >-
@@ -236,11 +232,11 @@ review:
   status: "agent-reviewed"
   notes: >-
     No human peer review. The statement in Challenge.lean was written to be
-    read without the rest of the project, and its match with the draft was
-    checked by two separate AI sessions. Before the proofs were written the
+    read without the rest of the project, and two separate AI sessions
+    checked it against the draft. Before the proofs were written the
     statements were tested by exact computation on small cases. The
-    correctness of the proofs rests on the kernel check. VERIFICATION.md
-    records which checks have been run on the current commit.
+    correctness of the proofs rests on the kernel check. README.md and
+    VERIFICATION.md record which machine checks were run.
 
 alignment:
   namespace: "Reduction"
