@@ -49,37 +49,44 @@ classification:
 
 sources:
   - title: "Tight Lonely Runner sets near the consecutive speeds (unpublished draft, 10 December 2026): Theorem 2, and a separate two-prime criterion"
-    type: "original-proof"
+    type: "other"
     relationship: "other"
     note: >-
-      Both compared statements are first presented by this formalization. The
-      draft that the main proof follows is unpublished and is not in this
+      The draft that the proof follows. It is unpublished and is not in this
       repository; README.md outlines the argument and where the Lean proof
-      departs from it. The entries below are prior work; README.md states
-      what each already contains.
+      departs from it. New in this work: the converse direction of the
+      classification (when 256 r <= N, a tight set satisfies the gcd
+      condition, and every other set is strict) and the two-prime criterion.
+      Not new: the direction "gcd condition implies tight", which is Goddyn
+      and Wong's (next entry), and the case r = 1, which is Zhang's. The
+      entries below are prior work; README.md states what each already
+      contains.
   - title: "Tight instances of the lonely runner"
     authors: ["Luis Goddyn", "Erick B. Wong"]
     id: "https://doi.org/10.5281/zenodo.8275490"
     type: "article"
     location: "Integers 6 (2006), #A38. Theorems 2.3 and 3.1; the remark on the converse after the proof of Theorem 3.1 (p. 9)."
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Theorem 3.1: the gcd condition is sufficient for tightness for any
-      number of speeds replaced by multiples, so "(G) implies tight" is a
-      special case, reproved here. Theorem 2.3 is an equivalence for one
-      replaced speed. The paper names a converse under a bound on the number
-      of accelerated runners as open; the classification is such a converse.
+      number of speeds replaced by multiples. One direction of the
+      classification, "(G) implies tight", is a special case of it, reproved
+      here in Lean. Theorem 2.3 is an equivalence for one replaced speed. The
+      paper names a converse under a bound on the number of accelerated
+      runners as open; the classification adds such a converse, for
+      256 r <= N.
   - title: "Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds"
     authors: ["Yuhan Zhang"]
     id: "https://arxiv.org/abs/2608.13599v3"
     type: "preprint"
     location: "Theorem 1.2; Sections 5 and 6; Questions 8.1 to 8.4"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Theorem 1.2 classifies the tight sets with one replaced speed for every
-      N >= 4, which contains the case r = 1 of the classification. For two
+      N >= 4, which contains the case r = 1 of the classification; the
+      classification extends it to r replaced speeds when 256 r <= N. For two
       replaced speeds the paper has partial results and a finite census, for
       three or more no theorem. When 256 r <= N the classification bears on
       Questions 8.2 and 8.3, and implies Question 8.4 for N >= 256 only.

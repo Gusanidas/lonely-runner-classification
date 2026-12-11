@@ -124,17 +124,27 @@ this repository. Its Theorem 2 is the classification.
    and only if the gcd test holds (`LonelyRunner.tight_iff_gcd`, any number of
    holes). Sufficiency uses Dirichlet approximation. For the converse, a
    failing gcd test yields an explicit rational time that beats `1/N`. This
-   needs a prime in `(n, 7n/5]` for every `n ≥ 8`, proved here from
-   Chebyshev-type estimates.
+   needs a prime in `(n, 7n/5]` for every `n ≥ 8`
+   (`LonelyRunner/PrimeGap.lean`). Chebyshev-type estimates give it for
+   `n ≥ 2^24`; a chain of 45 primes from 11 to 18,992,161, each proved prime
+   in Lean, covers the smaller `n`.
 2. **Forcing the pairing** (`Reduction/`). If `256 r ≤ N` and `V` is not
    strict, every hole has a partner as in (G) (`Reduction.small_partner`).
    Near a rational whose denominator is a hole, the retained speeds leave a
    set of good times of known length, and each inserted speed can spoil only
    a bounded part of it. For `N ≤ 2^100` this is a direct estimate plus five
    finite computations run in Lean's kernel (`Reduction/Disc/`). For
-   `N > 2^100` it uses moment bounds for `q/φ(q)` through Euler products, a
-   sieve over the primes below 100, and a recursion on the holes that could
-   still lack a partner (`Reduction/Large/`).
+   `N > 2^100` (`Reduction/Large/`), put `s = ⌊log₂ N⌋`. If
+   `100 (1 + s) r ≤ N`, the same test works, using `q/φ(q) ≤ 1 + s`.
+   Otherwise there is no non-strict `V` at all. Call a hole `q` *regular* if
+   `q/φ(q) ≤ 8` and its primes above 100 contribute at most `7/5` to that
+   ratio. Moment bounds through Euler products show that at most `r/200000`
+   holes are irregular. Every regular hole has a partner; take its least
+   multiplier. A recursion, using a sieve over the primes below 100, bounds
+   the number of regular holes with least multiplier at least `t` in terms of
+   the number with least multiplier below `t′`. Applied along
+   `(t, t′) = (2,4), (4,14), (14,69), (69,100), (100,100)`, it gives five
+   inequalities which, with the bound on irregular holes, have no solution.
 3. **Conclusion** (`Reduction/Bridge.lean`). Steps 1 and 2 give the theorem.
 
 Differences from the draft: `1 < N` instead of `N ≥ 3`; (G) as "every hole
@@ -165,7 +175,7 @@ before the proofs were written.
   `main` ([workflow](.github/workflows/palomar-preflight.yml)); the results
   are under the repository's Actions tab. It passed on commit `44092a8`:
   Comparator accepted both statements, with Lean's kernel, con-ron and nanoda.
-  Later commits changed only prose and comments.
+  Later commits changed only prose, metadata and comments.
 - **Maintainer's run**, 10 December 2026: a full build from a clean clone on
   Linux (18,359 jobs), and `lake comparator` accepted both statements without
   its sandbox. [VERIFICATION.md](VERIFICATION.md) has the details.
