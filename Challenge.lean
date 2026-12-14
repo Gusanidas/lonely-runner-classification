@@ -19,10 +19,13 @@ at rest, says `L(V) ≥ 1/N`. Call `V` *tight* if `L(V) = 1/N` and *strict* if
 
 ## Main statement: `Reduction.classification`
 
+Version 2 of PALOMAR-2026-12-13-000014 widens the allowance from
+`256 r ≤ N` to `29 r ≤ N`. The equality test is the one from version 1.
+
 Let `V` be a set of `N - 1` positive integers, `r` of them at least `N`. Then
 exactly `r` of the speeds `1, …, N - 1` are missing from `V` (the *holes*): `V`
 is the consecutive set with `r` speeds deleted and `r` speeds `≥ N` inserted.
-If `256 r ≤ N`, then
+If `29 r ≤ N`, then
 
 * `V` is tight if and only if condition (G) holds, and
 * otherwise `V` is strict.
@@ -33,8 +36,8 @@ If `256 r ≤ N`, then
 The inserted speeds may be arbitrarily large, and `r` may grow with `N`.
 
 Degenerate cases. For `r = 0` the set is `{1, …, N - 1}`, (G) holds vacuously
-and the theorem gives the classical fact that it is tight. For `N < 256` the
-hypothesis forces `r = 0`, so the content is for `N ≥ 256`. Times range over all
+and the theorem gives the classical fact that it is tight. For `N < 29` the
+hypothesis forces `r = 0`, so the content is for `N ≥ 29`. Times range over all
 real `t`; the speeds are integers, so this is the same as `t ∈ [0, 1]`.
 
 ## Second statement: `Reduction.strict_of_two_primes`
@@ -46,7 +49,7 @@ independent of the main statement, and it has no condition on `r`.
 
 ## Scope
 
-The classification requires `256 r ≤ N`. The two-prime criterion can also prove
+The classification requires `29 r ≤ N`. The two-prime criterion can also prove
 strictness outside that range. Nothing is claimed about the conjecture in
 general.
 -/
@@ -92,11 +95,11 @@ cannot be improved. -/
 def TightSet (N : ℕ) (V : Finset ℕ) : Prop :=
   (∃ t : ℝ, ∀ v ∈ V, 1 / (N : ℝ) ≤ distance v t) ∧ ¬ Strict N V
 
-/-- **Classification of tight sets with `256 r ≤ N`.** Let `V` be a set of
-`N - 1` positive integers, `r` of them at least `N`, with `256 r ≤ N`. Then `V`
+/-- **Classification of tight sets with `29 r ≤ N`.** Let `V` be a set of
+`N - 1` positive integers, `r` of them at least `N`, with `29 r ≤ N`. Then `V`
 is tight exactly when (G) holds, and every other such `V` is strict. -/
 theorem classification {N : ℕ} (hN : 1 < N) (V : Finset ℕ) (pos : ∀ v ∈ V, 0 < v)
-    (card : V.card = N - 1) (few : 256 * (insertions N V).card ≤ N) :
+    (card : V.card = N - 1) (few : 29 * (insertions N V).card ≤ N) :
     (TightSet N V ↔ GCondition N V) ∧ (¬ GCondition N V → Strict N V) := by
   sorry
 

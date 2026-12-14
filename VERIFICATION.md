@@ -1,74 +1,89 @@
-# Verification record
+# Local verification record
 
-What was checked, on which files, and how to repeat it. The runs below were
-made by AI agents directed by the author.
+The one-in-29 candidate uses Lean 4.36.0
+(611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and Mathlib at
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The local runs on 14 December 2026
+use Apple Silicon and the existing pinned Mathlib cache.
 
-## Palomar's mechanical verification
+## Reproduce
 
-It runs on GitHub for every push to `main`
-(`.github/workflows/palomar-preflight.yml`), sandboxed, on a GitHub-hosted
-runner. On commit `44092a8` it passed on 10 December 2026: Comparator accepted
-both statements, and Lean's kernel, con-ron and nanoda accepted the exported
-proof. This is the check a third party should rely on. Results for later
-commits are under the repository's Actions tab.
+Run in this candidate directory with the pinned dependencies available.
+Run `lake exe cache get` first if the Mathlib object cache is missing.
 
-Commits after `44092a8` changed only `README.md`, `formalization.yaml`, this
-file and the comment at the top of `Challenge.lean`. The definitions, the
-statements and the proofs are unchanged.
-
-## Maintainer's run
-
-10 December 2026, on a rented Linux machine (Ubuntu 22.04 container, x86_64,
-38 cores), from a clean clone, with Lean and Mathlib `v4.36.0`, on a commit
-with the same Lean sources as `44092a8`.
-
-| Step | Result |
-|---|---|
-| `lake exe cache get` | Mathlib taken from its cache; nothing of Mathlib compiled |
-| `lake build` | 18,359 jobs, 4 min 31 s. Warnings: the two expected `sorry` in `Challenge.lean` and one unused variable (`Reduction/Window.lean:22`). Peak memory 27.7 GB over all processes |
-| `python3 scripts/check-build.py` | Passed. The five definitions and both theorems are the same terms through `Challenge` and through `Solution`. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `scripts/verify-comparator.sh --no-sandbox` | `Your solution is okay!` con-ron accepted 44,098 declarations; NanoDa and Lean's kernel accept. 52 min, peak memory 18.9 GB |
-
-This run had no sandbox, because `bwrap` cannot run in that container. It is
-the maintainer's check, not evidence for a third party. Its logs are kept by
-the maintainer.
-
-## Source checks
-
-`python3 scripts/check-sources.py` passes: 53 Lean files, each starting with
-`module` and at most 10,000 lines; one `sorry` per compared theorem in
-`Challenge.lean` and none elsewhere; no `admit`, `native_decide` or `axiom`;
-`Challenge.lean` and `Reduction/Statement.lean` have the same import and the
-same five definitions, character for character.
-
-## Before the conversion
-
-On 9 December 2026 the two source libraries were built as separate packages,
-on macOS and on Linux, with the same three axioms. For this repository they
-were merged into one project, `Reduction` was converted to Lean's module
-system, and the five definitions were moved to `Reduction/Statement.lean`. One
-of them, `insertions`, is now written with an explicit `fun`; it is the same
-term.
-
-A standalone `leanchecker` replay passed for 47 of 49 modules. The other two
-ran out of memory at 77 GB: `Reduction.Large`, which holds one short theorem
-(a case split over two proved cases), and `Reduction`, which only collects
-imports. The Comparator runs above replay every declaration the two compared
-theorems depend on.
-
-## Repeating it
-
-On Linux x86_64 with at least 32 GB of memory, `elan`, `python3` and `bwrap`:
-
-```bash
-python3 scripts/check-sources.py
-lake exe cache get
+```sh
+export LEAN_NUM_THREADS=2
+python3 -B scripts/check-sources.py
+python3 -B scripts/generate-wheel-data.py | cmp - Spectrum/Task29/Sieve/WheelData.lean
 lake build
-python3 scripts/check-build.py
-scripts/verify-comparator.sh
+python3 -B scripts/check-build.py
+python3 -B scripts/check-kernel.py
+scripts/verify-comparator.sh --no-sandbox --use-existing-cache
 ```
 
-Expected: two `sorry` warnings in `Challenge.lean`, then `build checks passed`,
-then `Your solution is okay!`. Where `bwrap` cannot run, use
-`scripts/verify-comparator.sh --no-sandbox`; the project's own build code then
-runs unconfined.
+The source scan permits one placeholder per compared theorem in
+`Challenge.lean`. The compiled check compares theorem types and audited
+definitions, then runs the transitive axiom audit on the compared proofs.
+The separate kernel script includes all 46 packaged Task 29 modules and
+`Solution`. The macOS Comparator command loads the bundled Lean kernel,
+NanoDa and con-ron in no-sandbox mode. Palomar's hosted Linux verification
+is separate from this local run.
+
+## Results
+
+| Check | Result |
+|---|---|
+| Source scan and metadata | Passed. YAML parsed and the declared results and axiom list match `comparator.json` |
+| Standalone Lake build | Passed |
+| Compiled Challenge and Solution | All 2 compared types and the audited definitions agree |
+| Transitive axioms | Only `propext`, `Classical.choice` and `Quot.sound` |
+| Task 29 kernel replay and axiom audit | Passed for 1,493 declarations in 47 modules |
+| Full local Comparator | Accepted by Lean, NanoDa and con-ron (50,691 exported declarations) |
+| Source manifest and ZIP integrity | Source manifest, extracted contents and ZIP checksum verified |
+
+[Build and statement log](reports/build.txt) · [Kernel and axiom log](reports/kernel.txt) · [Comparator log](reports/comparator.txt) · [Parallel Comparator log](reports/comparator-nanoda-parallel.txt)
+
+Run `shasum -a 256 -c SHA256SUMS` from the source tree or the extracted
+archive. In the workspace's `submissions/output` directory, run
+`unzip -tq lonely-runner-classification-v2.zip` and `shasum -a 256 -c SHA256SUMS`.
+
+The first Comparator pass exhausted con-ron’s reduction budget in the
+fixed-point fold-bound lemma. NanoDa also exhausted its worker stack
+on the first full export. The candidate now proves the fold lemma for an
+arbitrary scale and rounding function and specializes it at the original
+parameters. A focused verified con-ron export of the repaired Euler
+soundness theorem passed with 2,029 declarations. A second focused export
+checked the moment and window certificates with 4,610 declarations.
+NanoDa also accepted that focused export. The full package checks were
+restarted with the repaired proof. [Focused check](reports/euler-kernel.txt) · [First Comparator log](reports/comparator-first-pass.txt)
+
+The next full run passed the fold lemma and exhausted con-ron’s reduction
+budget in the monolithic wheel scan. The candidate now checks the 30,030
+positions in blocks of at most 250. Lean connects the exact endpoint of
+each block to the start of the next and derives the same original wheel
+certificate. The generator reproduced the installed Lean source byte for
+byte. Verified con-ron accepted the focused wheel export with 739
+declarations, and NanoDa accepted the same export. A combined con-ron
+replay of the wheel, sieve, prime, small-count, finite-window and profile
+certificates accepted 12,709 declarations. [Focused wheel and certificate checks](reports/wheel-kernel.txt) · [Fold repair Comparator log](reports/comparator-fold-repair.txt)
+
+The full run performed statement comparison, the axiom audit and
+con-ron verification. A parallel Comparator invocation used the same
+export files with NanoDa and Lean. It accepted both kernels and records
+the export SHA-256 digests. The later duplicate Lean replay in the full
+run was stopped to leave the earlier replay on the same export running.
+
+## Compared claims
+
+- `Reduction.classification` assumes `1 < N`, `N-1` distinct positive
+  integer speeds, and `29 * (insertions N V).card ≤ N`. It gives tightness
+  exactly under the gcd condition and strictness when that condition fails.
+  Task 29 also proves the weak separation bound at `1/N`. For
+  `2 ≤ N < 29`, the budget forces the baseline.
+- `Reduction.strict_of_two_primes` compares the independent strictness
+  criterion with two primes below `2N` and the smaller prime at least
+  `N + ⌊M/2⌋`. The proof file matched the registered version 1 byte for
+  byte at commit 05bdb432f9f07084948ce632e833b5ee309d1049.
+
+The proof reuses the existing one-in-32 theorem on its original range.
+The added strip is `29r ≤ N < 32r`. The port copies the dependency
+closure of `Spectrum.Task29.Complete` from the development project.

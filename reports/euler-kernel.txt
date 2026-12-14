@@ -1,0 +1,69 @@
+$ lake build Spectrum.Task29.Sieve.FastEuler
+⚠ [18294/18419] Replayed Reduction.Window
+warning: Reduction/Window.lean:22:5: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [18378/18419] Replayed Rectangles
+info: Rectangles.lean:81:0: 'Reduction.LowSpectrum.Rectangles.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18392/18419] Replayed Top
+info: Top.lean:157:0: 'Reduction.LowSpectrum.top_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:158:0: 'Reduction.LowSpectrum.tail_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:159:0: 'Reduction.LowSpectrum.prime_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:160:0: 'Reduction.LowSpectrum.prime_shift_margin' depends on axioms: [propext, Quot.sound]
+info: Top.lean:161:0: 'Reduction.LowSpectrum.no_partner_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18402/18419] Replayed Density
+info: Density.lean:173:0: 'Reduction.LowSpectrum.short_period_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:174:0: 'Reduction.LowSpectrum.lift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:175:0: 'Reduction.LowSpectrum.double_quotient' depends on axioms: [propext, Quot.sound]
+info: Density.lean:176:0: 'Reduction.LowSpectrum.double_exclusion' depends on axioms: [propext, Quot.sound]
+info: Density.lean:177:0: 'Reduction.LowSpectrum.no_double_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:178:0: 'Reduction.LowSpectrum.retained_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:179:0: 'Reduction.LowSpectrum.dense_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18404/18419] Replayed HalfPeriod
+info: HalfPeriod.lean:153:0: 'Reduction.LowSpectrum.half_period_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfPeriod.lean:154:0: 'Reduction.LowSpectrum.unit_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfPeriod.lean:155:0: 'Reduction.LowSpectrum.odd_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18418/18419] Built Spectrum.Task29.Sieve.FastEuler (11s)
+Build completed successfully (18419 jobs).
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 2060 fold records — 2052 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.060s (parse 0.060s)
+con-ron: install 0/2060 basis t=0.060s
+con-ron: install done: 2060/2060 declarations installed, 1906 checks pending t=16.607s (install 16.547s)
+con-ron: check done: 1906/1906 t=20.839s (check 4.232s)
+con-ron: done: parse 0.060s, install 16.547s, check 4.232s, 12 workers t=20.839s
+con-ron: accepted 2029 declarations (--verified)
+
+Reproduce from the candidate root after restoring the pinned cache:
+
+lake build Spectrum.Task29.Sieve.FastEuler
+bin="$(lean --print-prefix)/bin"
+lake env "$bin/leanexport" Spectrum.Task29.Sieve.FastEuler -- Spectrum.Work29.Sieve.finite_euler_sound Quot Quot.mk Quot.lift Quot.ind propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > /tmp/lr29-fast-euler-focused.ndjson
+"$bin/con-ron" --progress=10000 /tmp/lr29-fast-euler-focused.ndjson
+
+Focused replay of the moment and window certificates from the repaired package:
+
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 4641 fold records — 4633 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.098s (parse 0.098s)
+con-ron: install 0/4641 basis t=0.098s
+con-ron: install done: 4641/4641 declarations installed, 4393 checks pending t=18.424s (install 18.326s)
+con-ron: check done: 4393/4393 t=145.922s (check 127.498s)
+con-ron: done: parse 0.098s, install 18.326s, check 127.498s, 12 workers t=145.922s
+con-ron: accepted 4610 declarations (--verified)
+
+Reproduce from the candidate root:
+
+
+lake build Spectrum.Task29.Complete
+bin="$(lean --print-prefix)/bin"
+lake env "$bin/leanexport" Spectrum.Task29.Complete -- Spectrum.Work29.Sieve.checked_table Spectrum.Work29.Finite.Window.verified Quot Quot.mk Quot.lift Quot.ind propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > /tmp/lr29-certificates-focused.ndjson
+"$bin/con-ron" --progress=10000 /tmp/lr29-certificates-focused.ndjson
+
+The bundled NanoDa also accepted the same repaired moment and window
+certificate export (exit 0). It was invoked with this configuration:
+
+{"use_stdin": false, "export_file_path": "/tmp/lr29-certificates-focused.ndjson", "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"], "unpermitted_axiom_hard_error": false, "num_threads": 4, "nat_extension": true, "string_extension": true}
+
+"$(lean --print-prefix)/bin/nanoda_bin" /tmp/lr29-certificates-focused-nanoda.json

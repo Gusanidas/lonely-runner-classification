@@ -1,0 +1,35 @@
+python3 -B scripts/generate-wheel-data.py | cmp - Spectrum/Task29/Sieve/WheelData.lean
+lake build Spectrum.Task29.Sieve.WheelData
+bin="$(lean --print-prefix)/bin"
+lake env "$bin/leanexport" Spectrum.Task29.Sieve.WheelData -- Spectrum.Work29.Sieve.wheelChecked Quot Quot.mk Quot.lift Quot.ind propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > /tmp/lr29-wheel-focused.ndjson
+"$bin/con-ron" --progress=10000 /tmp/lr29-wheel-focused.ndjson
+
+✔ [2604/2605] Built Spectrum.Task29.Sieve.WheelData (6.0s)
+Build completed successfully (2605 jobs).
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 770 fold records — 762 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.019s (parse 0.019s)
+con-ron: install 0/770 basis t=0.019s
+con-ron: install done: 770/770 declarations installed, 694 checks pending t=6.868s (install 6.849s)
+con-ron: check done: 694/694 t=8.198s (check 1.330s)
+con-ron: done: parse 0.019s, install 6.849s, check 1.330s, 12 workers t=8.198s
+con-ron: accepted 739 declarations (--verified)
+
+The bundled NanoDa accepted the focused wheel export (exit 0) using the
+same configuration as the earlier certificate check with
+export_file_path set to /tmp/lr29-wheel-focused.ndjson.
+
+Combined certificate replay, from the candidate root after lake build:
+
+bin="$(lean --print-prefix)/bin"
+lake env "$bin/leanexport" Spectrum.Task29.Complete -- Spectrum.Work29.Sieve.wheelChecked Spectrum.Work29.Sieve.shortPrimes_eq Spectrum.Work29.Finite.primes Spectrum.Work29.Finite.smallCounts Spectrum.Work29.Finite.mem_denominators Spectrum.Work29.Sieve.checked_table Spectrum.Work29.Finite.Window.verified Spectrum.Work29.sharpProfiles Quot Quot.mk Quot.lift Quot.ind propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > /tmp/lr29-certificates-broad.ndjson
+"$bin/con-ron" --progress=10000 /tmp/lr29-certificates-broad.ndjson
+
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 12740 fold records — 12732 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.453s (parse 0.453s)
+con-ron: install 0/12740 basis t=0.453s
+con-ron: install 10000/12740 thm List.Perm.append_right t=6.760s
+con-ron: install done: 12740/12740 declarations installed, 12262 checks pending t=16.661s (install 16.208s)
+con-ron: check 10000/12262 definition _private.Init.Data.List.Perm.0.List.cons_perm_iff_perm_erase.match_1_1 t=54.386s
+con-ron: check done: 12262/12262 t=162.836s (check 146.175s)
+con-ron: done: parse 0.453s, install 16.208s, check 146.175s, 12 workers t=162.836s
+con-ron: accepted 12709 declarations (--verified)

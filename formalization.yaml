@@ -2,18 +2,21 @@
 version: "v0.4"
 
 project:
-  name: "Tight lonely runner sets near the consecutive speeds: classification when 256 r <= N"
+  name: "Tight lonely runner sets near the consecutive speeds: classification when 29 r <= N (version 2)"
   description: >-
     AI-assisted: the mathematics, the Lean proofs and this text were written
     by AI agents (Anthropic's Claude and OpenAI's Codex) directed by the
     author. No human mathematician has refereed them.
+    This is the version 2 candidate for PALOMAR-2026-12-13-000014. Version 1
+    required 256 r <= N; version 2 requires 29 r <= N. The compared statement
+    names and condition (G) are unchanged.
     Setting: one of N runners is at rest and the other N - 1 have distinct
     positive integer speeds, forming a set V. L(V) is the maximum over real t
     of the minimum over v in V of the distance from v t to the nearest integer.
     The lonely runner conjecture, for the runner at rest, says L(V) >= 1/N; V
     is tight if L(V) = 1/N and strict if L(V) > 1/N.
     Classification (Reduction.classification): let V be {1, ..., N-1} with r
-    speeds removed and r arbitrary integers >= N inserted, with 256 r <= N.
+    speeds removed and r arbitrary integers >= N inserted, with 29 r <= N.
     Then V is tight if and only if every removed speed N - d has a partner
     k (N - d) in V with k >= 2 and 2 k d < N such that gcd(F, N - d) > 1 for
     every integer d <= F < k d; every other such V is strict.
@@ -22,13 +25,13 @@ project:
     overlaps a classification stated by Silver (2026). New here: the converse
     and the strictness of all other sets for r >= 3 and for r growing with N,
     and a formal proof.
-    Two-prime criterion (Reduction.strict_of_two_primes): a set of N - 1
-    positive integers other than {1, ..., N-1}, all at most M, is strict
-    whenever there are primes p < q < 2N with N + floor(M/2) <= p. It is
-    independent of the classification and has no condition on r. For large N
-    it is weaker than theorems of Bohman and Peng and of Pomerance; it is
-    explicit for every N.
-    Scope: the classification requires 256 r <= N; the two-prime criterion
+    Two-prime criterion (Reduction.strict_of_two_primes), unchanged from
+    version 1: a set of N - 1 positive integers other than {1, ..., N-1}, all
+    at most M, is strict whenever there are primes p < q < 2N with
+    N + floor(M/2) <= p. It is independent of the classification and has no
+    condition on r. For large N it is weaker than theorems of Bohman and Peng
+    and of Pomerance; it is explicit for every N.
+    Scope: the classification requires 29 r <= N; the two-prime criterion
     can also prove strictness outside that range. Nothing is claimed about
     the lonely runner conjecture in general.
   authors:
@@ -48,19 +51,39 @@ classification:
     - "11A05"
 
 sources:
-  - title: "Tight Lonely Runner sets near the consecutive speeds (unpublished draft, 10 December 2026): Theorem 2, and a separate two-prime criterion"
+  - title: "Tight lonely runner sets near the consecutive speeds, registered version 1"
+    authors: ["Alejandro Alvarez"]
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000014&version=1"
     type: "other"
-    relationship: "other"
+    location: "Git tree 05bdb432f9f07084948ce632e833b5ee309d1049 (https://github.com/Gusanidas/lonely-runner-classification)"
+    relationship: "adapts"
     note: >-
-      The draft that the proof follows. It is unpublished and is not in this
-      repository; README.md outlines the argument and where the Lean proof
-      departs from it. New in this work: the converse direction of the
-      classification (when 256 r <= N, a tight set satisfies the gcd
-      condition, and every other set is strict) and the two-prime criterion.
-      Not new: the direction "gcd condition implies tight", which is Goddyn
-      and Wong's (next entry), and the case r = 1, which is Zhang's. The
-      entries below are prior work; README.md states what each already
-      contains.
+      The registered version 1 (256 r <= N). Its theorem is kept, renamed
+      Reduction.classification256, and is not used by the version 2 proof;
+      its paired lemmas (Reduction.tightSet_of_gCondition and
+      LonelyRunner.gw_of_not_strict) are. Its two-prime proof is kept byte
+      for byte. Its formalization.yaml states the relation to the
+      unpublished draft in full; fidelity.divergences below repeats those
+      points.
+  - title: "Classification through one edit in 32 (unpublished project notes RECTANGLES and THIRD)"
+    authors: ["Alejandro Alvarez"]
+    type: "other"
+    location: "RECTANGLES; reduction_lean THIRD; the Reduction/Third and Spectrum proof developments"
+    relationship: "formalizes"
+    note: >-
+      The argument that widens the allowance from 256 r <= N to 32 r <= N:
+      an intermediate one-in-128 classification for the sparse branch, then
+      local rational boxes, finite certificates, regular-hole elimination and
+      restoration. The notes are unpublished and are not in this repository;
+      PROVENANCE.md maps them to the Lean files.
+  - title: "One-in-29 integration"
+    authors: ["Alejandro Alvarez"]
+    type: "other"
+    location: "spectrum_lean/progress/29/integration.md and Spectrum/Task29/Complete.lean"
+    relationship: "formalizes"
+    note: >-
+      Closes the additional strip 29 r <= N < 32 r by finite restoration
+      and adaptive counting in the large-count branch.
   - title: "Tight instances of the lonely runner"
     authors: ["Luis Goddyn", "Erick B. Wong"]
     id: "https://doi.org/10.5281/zenodo.8275490"
@@ -75,21 +98,24 @@ sources:
       here in Lean. Theorem 2.3 is an equivalence for one replaced speed. The
       paper names a converse under a bound on the number of accelerated
       runners as open; the classification adds such a converse, for
-      256 r <= N.
+      29 r <= N.
   - title: "Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds"
     authors: ["Yuhan Zhang"]
     id: "https://arxiv.org/abs/2608.13599v3"
     type: "preprint"
-    location: "Theorem 1.2; Sections 5 and 6; Questions 8.1 to 8.4"
+    location: "Theorem 1.2; Section 1.2; Sections 5 and 6; Questions 8.1 to 8.4"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Theorem 1.2 classifies the tight sets with one replaced speed for every
       N >= 4, which contains the case r = 1 of the classification; the
-      classification extends it to r replaced speeds when 256 r <= N. For two
+      classification extends it to r replaced speeds when 29 r <= N. For two
       replaced speeds the paper has partial results and a finite census, for
-      three or more no theorem. When 256 r <= N the classification bears on
-      Questions 8.2 and 8.3, and implies Question 8.4 for N >= 256 only.
+      three or more no theorem. When 29 r <= N the classification bears on
+      Questions 8.2 and 8.3, and implies Question 8.4 for N >= 29.
+      Section 1.2 recounts Wills's examples, among them the tight set
+      {1, 2, 3, 4, 5, 7, 12} at N = 8, which shows that the product bound
+      2 k d < N in (G) cannot hold at edit fraction 1/8.
   - title: "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners"
     authors: ["David H. Silver"]
     id: "https://doi.org/10.5281/zenodo.24641893"
@@ -102,7 +128,7 @@ sources:
       speeds: complete for every N when the smaller removed speed is at most
       (N-1)/2, and for N <= 510,510 otherwise. The case r = 2 of the
       classification overlaps it, and adds the gcd condition for the smaller
-      removed speed when N > 510,510 and a formal proof for N >= 512.
+      removed speed when N > 510,510 and a formal proof for N >= 58.
       Theorems G2 and G3 are not in that paper's Lean development and were
       not verified by us. Corollary G1.1, proved in Lean, settles Question 8.4
       for every N. The prime reflection theorem is a non-strict relative of
@@ -152,15 +178,19 @@ related_formalizations:
 status:
   scope: >-
     Two compared statements, both proved: Reduction.classification (for
-    256 r <= N) and Reduction.strict_of_two_primes (the two-prime criterion,
-    which has no condition on r). The proof of the first includes the paired
-    case for any number of replaced speeds, LonelyRunner.tight_iff_gcd, which
-    is not a compared statement. Not formalized and not claimed: the
-    classification when N < 256 r, including the draft's treatment of two or
-    three replaced speeds at every N; optimality of the constant 256; the
-    lonely runner conjecture in general. The proofs use no result from the
-    literature that is not in Mathlib: the prime estimates they need are
-    proved in the repository.
+    29 r <= N) and Reduction.strict_of_two_primes (the two-prime criterion,
+    which has no condition on r). Both names are those of version 1; the
+    version 1 theorem for 256 r <= N is kept as Reduction.classification256.
+    The proof includes the paired case for any number of replaced speeds,
+    LonelyRunner.tight_iff_gcd, and an intermediate one-in-128
+    classification (Reduction/Third), neither a compared statement. Not
+    formalized and not claimed: the classification when N < 29 r, including
+    the draft's treatment of two or three replaced speeds at every N; the
+    optimal edit density for (G), which is at least 1/29 by the
+    compared theorem and below 1/8 by the boundary example; the lonely runner conjecture in
+    general. The proofs use no
+    result from the literature that is not in Mathlib: the prime estimates
+    and numerical certificates they need are proved in the repository.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -169,7 +199,7 @@ status:
     - "Quot.sound"
   main_results:
     - declaration: "Reduction.classification"
-      file: "Reduction/Bridge.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -185,9 +215,10 @@ automation:
       models: ["claude-opus-5-5", "claude-fable-5-2"]
       framework: "Claude Code"
       tool_setup: >-
-        Lean 4.36.0 with Mathlib v4.36.0, lake. Exact Python and C++ checks of
-        the statements on small cases, written before the proofs. The session
-        logs show these sessions writing Lean files of both libraries.
+        Version 1: Lean 4.36.0 with Mathlib v4.36.0, lake. Exact Python and
+        C++ checks of the statements on small cases, written before the
+        proofs. The session logs show these sessions writing Lean files of
+        both libraries.
       cost:
         wall_time: "not tracked"
         spend_usd: "subscription-based"
@@ -199,65 +230,75 @@ automation:
       models: ["gpt-6.2-astra"]
       framework: "OpenAI Codex"
       tool_setup: >-
-        Work on the research project that this formalization comes from. The
-        session logs show edits to the unpublished draft and none to the Lean
-        files; how the mathematical work was divided between the two systems
-        was not recorded.
+        Version 1: work on the research project that this formalization comes
+        from. The session logs show edits to the unpublished draft and none to
+        the Lean files.
     - method: "agent"
-      models: ["claude-fable-5-2"]
       framework: "Claude Code"
       tool_setup: >-
-        Merging the two source packages into this repository, converting the
-        files to Lean's module system, and writing Challenge.lean,
-        Solution.lean, the README and the metadata.
+        Version 2: the one-in-128, one-in-32 and one-in-29 arguments and their Lean
+        proofs (Reduction/Third, Spectrum), with exact arithmetic checks.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Version 2: Lean 4.36.0, standalone packaging, statement checks and
+        Comparator.
   spend_usd: "not tracked"
   notes: >-
     AI-assisted work. The mathematics, the Lean proofs and the prose were
     written by AI agents of two systems (Anthropic's Claude and OpenAI's
     Codex), directed by the author. No human wrote the proofs or checked them
-    line by line. Two separate AI sessions checked the Lean statement against
-    the draft's statement. Prior work was read at the source by an AI agent
-    on 10 December 2026.
+    line by line. The project record does not divide every argument between
+    the two systems, and for version 2 it does not name the models.
 
 fidelity:
   divergences: >-
-    Against the unpublished draft. (1) The Lean theorem assumes 1 < N; the
-    draft assumes N >= 3. (2) The draft states condition (G) as a bijection
-    between removed and inserted speeds by pairs (N - d, k (N - d)) with k >= 2
-    and 2 k d < N; the Lean definition asks that every removed speed has such a
-    partner in V. For a set of N - 1 positive integers these agree, because
-    the multiplier is determined by the inserted speed and the two sets have
-    the same size. (3) For N <= 2^100 the draft uses a finite list of 81,993
-    cases; the Lean proof uses a different case split and five kernel
-    computations of interval-count discrepancies (Reduction/Disc). (4) For
-    N > 2^100 the Lean proof truncates the Euler products at 100 instead of
-    1024 and uses no prime counting. (5) The two-prime criterion is stated for
-    any upper bound M on the speeds, without N >= 3. (6) The draft's Theorem 3
-    (two or three replaced speeds at every N) is not formalized.
+    Against the unpublished draft, as in version 1. (1) The Lean theorem
+    assumes 1 < N; the draft assumes N >= 3. (2) The draft states condition
+    (G) as a bijection between removed and inserted speeds by pairs
+    (N - d, k (N - d)) with k >= 2 and 2 k d < N; the Lean definition asks
+    that every removed speed has such a partner in V. For a set of N - 1
+    positive integers these agree, because the multiplier is determined by the
+    inserted speed and the two sets have the same size. (3) In the version 1
+    proof (Reduction.classification256, not used for version 2), for
+    N <= 2^100 the draft uses a
+    finite list of 81,993 cases; the Lean proof uses a different case split
+    and five kernel computations of interval-count discrepancies
+    (Reduction/Disc). (4) In the same proof, for N > 2^100 the Lean proof
+    truncates the Euler products at 100 instead of 1024 and uses no prime
+    counting. (5) The two-prime criterion is stated for any upper bound M on
+    the speeds, without N >= 3. (6) The draft's Theorem 3 (two or three
+    replaced speeds at every N) is not formalized. The weak bound
+    L(V) >= 1/N under 29 r <= N, stated in README.md, follows from the
+    compared dichotomy and is also explicit in Spectrum.Work29.classification29.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    No human peer review. The statement in Challenge.lean was written to be
-    read without the rest of the project, and two separate AI sessions
-    checked it against the draft. Before the proofs were written the
-    statements were tested by exact computation on small cases. The
-    correctness of the proofs rests on the kernel check. README.md and
-    VERIFICATION.md record which machine checks were run.
+    No human peer review and no registry review of this candidate. The
+    compared statement differs from version 1 only in the constant (256 to
+    29). Before the proofs were written the statements were tested by exact
+    computation on small cases. The correctness of the proofs rests on the
+    kernel check. VERIFICATION.md records which machine checks were run.
 
 alignment:
   namespace: "Reduction"
   statements:
-    - source: "Draft, Theorem 2 (arbitrary insertions, 256 r <= N)"
+    - source: "Draft, Theorem 2, widened to 29 r <= N (Task 29)"
       lean: "Reduction.classification"
-      module: "Reduction.Bridge"
+      module: "Spectrum.Task29.Complete (exported in Solution)"
       status: "proved"
       note: "The compared main statement. See fidelity.divergences (1) and (2)."
+    - source: "Draft, Theorem 2 (arbitrary insertions, 256 r <= N); registered version 1"
+      lean: "Reduction.classification256"
+      module: "Reduction.Bridge"
+      status: "proved, not a compared statement"
+      note: "The version 1 statement, renamed. See fidelity.divergences (3) and (4)."
     - source: "Two-prime criterion (unpublished project note)"
       lean: "Reduction.strict_of_two_primes"
       module: "Reduction.TwoPrimes"
       status: "proved"
-      note: "The compared second statement. Independent of the main theorem."
+      note: "The compared second statement. Independent of the main theorem; unchanged from version 1."
     - source: "Draft, Theorem 1 (paired insertions)"
       lean: "LonelyRunner.tight_iff_gcd"
       module: "LonelyRunner"

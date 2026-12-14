@@ -13,10 +13,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-sandbox=""
-if [ "${1:-}" = "--no-sandbox" ]; then
-  sandbox="--inadvisably-no-sandbox"
-elif ! command -v bwrap >/dev/null 2>&1; then
+sandbox=()
+use_cache=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-sandbox) sandbox=(--inadvisably-no-sandbox) ;;
+    --use-existing-cache) use_cache=1 ;;
+    *) echo "unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
+if [ "${#sandbox[@]}" = 0 ] && ! command -v bwrap >/dev/null 2>&1; then
   echo "error: the sandbox needs bwrap (Linux); pass --no-sandbox to run without it" >&2
   exit 1
 fi
@@ -42,6 +48,7 @@ config["external_kernels"] = {
 json.dump(config, sys.stdout, indent=2)
 PY
 
-lake exe cache get
-# $sandbox is empty or one flag; it is left unquoted on purpose.
-lake comparator --config "$config" $sandbox
+if [ "$use_cache" = 0 ]; then
+  lake exe cache get
+fi
+lake comparator --config "$config" ${sandbox[@]+"${sandbox[@]}"}

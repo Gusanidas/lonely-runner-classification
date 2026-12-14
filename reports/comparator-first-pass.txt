@@ -1,0 +1,62 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [18250/18252] Replayed Challenge
+warning: Challenge.lean:101:8: declaration uses `sorry`
+warning: Challenge.lean:109:8: declaration uses `sorry`
+Build completed successfully (18252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Reduction.classification, Reduction.strict_of_two_primes, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+ℹ [18317/18541] Replayed Singleton
+info: Singleton.lean:210:0: 'LonelyRunner.LowSpectrum.firstRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18354/18618] Replayed Reduction.Window
+warning: Reduction/Window.lean:22:5: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [18400/18618] Replayed Rectangles
+info: Rectangles.lean:81:0: 'Reduction.LowSpectrum.Rectangles.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18404/18618] Replayed Top
+info: Top.lean:157:0: 'Reduction.LowSpectrum.top_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:158:0: 'Reduction.LowSpectrum.tail_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:159:0: 'Reduction.LowSpectrum.prime_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:160:0: 'Reduction.LowSpectrum.prime_shift_margin' depends on axioms: [propext, Quot.sound]
+info: Top.lean:161:0: 'Reduction.LowSpectrum.no_partner_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18406/18618] Replayed Density
+info: Density.lean:173:0: 'Reduction.LowSpectrum.short_period_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:174:0: 'Reduction.LowSpectrum.lift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:175:0: 'Reduction.LowSpectrum.double_quotient' depends on axioms: [propext, Quot.sound]
+info: Density.lean:176:0: 'Reduction.LowSpectrum.double_exclusion' depends on axioms: [propext, Quot.sound]
+info: Density.lean:177:0: 'Reduction.LowSpectrum.no_double_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:178:0: 'Reduction.LowSpectrum.retained_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:179:0: 'Reduction.LowSpectrum.dense_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18408/18618] Replayed HalfPeriod
+info: HalfPeriod.lean:153:0: 'Reduction.LowSpectrum.half_period_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfPeriod.lean:154:0: 'Reduction.LowSpectrum.unit_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfPeriod.lean:155:0: 'Reduction.LowSpectrum.odd_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18410/18618] Replayed TopRule
+info: TopRule.lean:85:0: 'Reduction.LowSpectrum.endpoint_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TopRule.lean:86:0: 'Reduction.LowSpectrum.endpoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TopRule.lean:87:0: 'Reduction.LowSpectrum.finite_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18412/18618] Replayed Adjacent
+info: Adjacent.lean:57:0: 'Reduction.LowSpectrum.adjacent_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18530/18618] Replayed Spectrum.Task5.Exact
+info: Spectrum/Task5/Exact.lean:25:0: 'Spectrum.Work5.exactSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectrum/Task5/Exact.lean:26:0: 'Spectrum.Work5.realized_iff_at_most_one_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18618 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Reduction.classification, Reduction.strict_of_two_primes, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: error: fuel exhausted: whnfCore [at thm _private.Spectrum.Task29.Sieve.FastEuler.0.Spectrum.Work29.Sieve.fold_up, fold position 49829] (--verified) t=1810.922s
+con-ron kernel rejected the solution
+Running nanoda kernel on solution
+
+thread 'thread_0' (1374044) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+nanoda kernel rejected the solution
+Running Lean default kernel on solution
+error: con-ron exited with 3
+Lean default kernel rejected the solution

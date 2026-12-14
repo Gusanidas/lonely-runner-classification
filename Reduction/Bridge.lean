@@ -174,7 +174,7 @@ theorem gCondition_of_not_strict {N : ℕ} (V : Finset ℕ) (pos : ∀ v ∈ V, 
 /-- **Theorem 2.** Let `V` be a set of `N - 1` positive integers, `r` of them at
 least `N`, with `256 r ≤ N`. Then `V` is tight exactly when (G) holds, and every
 other such `V` is strict. -/
-theorem classification {N : ℕ} (hN : 1 < N) (V : Finset ℕ) (pos : ∀ v ∈ V, 0 < v)
+theorem classification256 {N : ℕ} (hN : 1 < N) (V : Finset ℕ) (pos : ∀ v ∈ V, 0 < v)
     (card : V.card = N - 1) (few : 256 * (insertions N V).card ≤ N) :
     (TightSet N V ↔ GCondition N V) ∧ (¬ GCondition N V → Strict N V) := by
   refine ⟨⟨fun t => gCondition_of_not_strict V pos card few t.2,

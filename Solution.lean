@@ -1,18 +1,15 @@
 module
 
-public import Reduction.Bridge
+public import Spectrum.Task29.Complete
 public import Reduction.TwoPrimes
 
-/-!
-# Proved statements
+namespace Reduction
 
-This module adds nothing of its own. It makes the proved declarations that
-`Challenge.lean` states available under the same names:
+/-- Version 2 of the registered classification, at the one-in-29 edit allowance. -/
+public theorem classification {N : ℕ} (hN : 1 < N) (V : Finset ℕ) (pos : ∀ v ∈ V, 0 < v)
+    (card : V.card = N - 1) (few : 29 * (insertions N V).card ≤ N) :
+    (TightSet N V ↔ GCondition N V) ∧ (¬ GCondition N V → Strict N V) :=
+  ⟨(Spectrum.Work29.classification29 N hN V pos card few).1,
+    (Spectrum.Work29.classification29 N hN V pos card few).2.1⟩
 
-* `Reduction.classification`, proved in `Reduction/Bridge.lean`;
-* `Reduction.strict_of_two_primes`, proved in `Reduction/TwoPrimes.lean`.
-
-The five definitions the statements use (`Reduction.distance`, `Strict`,
-`insertions`, `GCondition`, `TightSet`) are in `Reduction/Statement.lean`, which
-has the same import and the same definitions as `Challenge.lean`.
--/
+end Reduction

@@ -1,0 +1,65 @@
+$ python3 -B scripts/check-sources.py
+187 Lean files; Challenge.lean: 116 lines, 5545 bytes (preferred: at most 300 lines and 32 KiB)
+source checks passed
+$ python3 -B scripts/generate-wheel-data.py | cmp - Spectrum/Task29/Sieve/WheelData.lean
+$ lake build
+ℹ [18318/18549] Replayed Singleton
+info: Singleton.lean:210:0: 'LonelyRunner.LowSpectrum.firstRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18332/18593] Replayed Reduction.Window
+warning: Reduction/Window.lean:22:5: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [18368/18593] Replayed Rectangles
+info: Rectangles.lean:81:0: 'Reduction.LowSpectrum.Rectangles.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18369/18593] Replayed Top
+info: Top.lean:157:0: 'Reduction.LowSpectrum.top_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:158:0: 'Reduction.LowSpectrum.tail_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:159:0: 'Reduction.LowSpectrum.prime_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Top.lean:160:0: 'Reduction.LowSpectrum.prime_shift_margin' depends on axioms: [propext, Quot.sound]
+info: Top.lean:161:0: 'Reduction.LowSpectrum.no_partner_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18370/18593] Replayed Challenge
+warning: Challenge.lean:101:8: declaration uses `sorry`
+warning: Challenge.lean:109:8: declaration uses `sorry`
+ℹ [18373/18593] Replayed Density
+info: Density.lean:173:0: 'Reduction.LowSpectrum.short_period_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:174:0: 'Reduction.LowSpectrum.lift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:175:0: 'Reduction.LowSpectrum.double_quotient' depends on axioms: [propext, Quot.sound]
+info: Density.lean:176:0: 'Reduction.LowSpectrum.double_exclusion' depends on axioms: [propext, Quot.sound]
+info: Density.lean:177:0: 'Reduction.LowSpectrum.no_double_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:178:0: 'Reduction.LowSpectrum.retained_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Density.lean:179:0: 'Reduction.LowSpectrum.dense_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18374/18593] Replayed HalfPeriod
+info: HalfPeriod.lean:153:0: 'Reduction.LowSpectrum.half_period_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfPeriod.lean:154:0: 'Reduction.LowSpectrum.unit_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfPeriod.lean:155:0: 'Reduction.LowSpectrum.odd_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18375/18593] Replayed TopRule
+info: TopRule.lean:85:0: 'Reduction.LowSpectrum.endpoint_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TopRule.lean:86:0: 'Reduction.LowSpectrum.endpoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TopRule.lean:87:0: 'Reduction.LowSpectrum.finite_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18376/18593] Replayed Adjacent
+info: Adjacent.lean:57:0: 'Reduction.LowSpectrum.adjacent_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18563/18628] Replayed Spectrum.Task5.Exact
+info: Spectrum/Task5/Exact.lean:25:0: 'Spectrum.Work5.exactSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Spectrum/Task5/Exact.lean:26:0: 'Spectrum.Work5.realized_iff_at_most_one_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18616/18628] Built Spectrum.Task29.Sieve.WheelData (7.8s)
+✔ [18618/18628] Built Spectrum.Task29.Sieve.Wheel (13s)
+✔ [18620/18628] Built Spectrum.Task29.Sieve.Units (9.5s)
+✔ [18622/18628] Built Spectrum.Task29.Sieve.Main (8.4s)
+✔ [18624/18628] Built Spectrum.Task29.Complete (8.7s)
+✔ [18626/18628] Built Solution (9.9s)
+Build completed successfully (18628 jobs).
+$ python3 -B scripts/check-build.py
+same terms through Challenge and Solution:
+  definition Reduction.distance levels []
+  definition Reduction.Strict levels []
+  definition Reduction.insertions levels []
+  definition Reduction.GCondition levels []
+  definition Reduction.TightSet levels []
+  statement Reduction.classification levels []
+  statement Reduction.strict_of_two_primes levels []
+axioms of Reduction.classification: ['Classical.choice', 'Quot.sound', 'propext']
+axioms of Reduction.strict_of_two_primes: ['Classical.choice', 'Quot.sound', 'propext']
+build checks passed
