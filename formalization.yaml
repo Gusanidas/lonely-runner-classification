@@ -22,9 +22,13 @@ project:
     every integer d <= F < k d; every other such V is strict.
     Sufficiency of the gcd condition is a theorem of Goddyn and Wong (2006).
     The case r = 1 is contained in a theorem of Zhang (2026), and r = 2
-    overlaps a classification stated by Silver (2026). New here: the converse
-    and the strictness of all other sets for r >= 3 and for r growing with N,
-    and a formal proof.
+    overlaps a classification stated by Silver (2026) and results of
+    Bonfioli (2026). Besson (2026) proved the converse when every inserted
+    speed is a doubling, or every multiplier is 3, of a speed above 2N/3.
+    Version 1 proved the classification, with the converse for arbitrary
+    multipliers, for 256 r <= N. What version 2 adds is the range
+    29 r <= N < 256 r, with its formal proof. Priority for other cases is
+    stated only against the sources listed; others may exist.
     Two-prime criterion (Reduction.strict_of_two_primes), unchanged from
     version 1: a set of N - 1 positive integers other than {1, ..., N-1}, all
     at most M, is strict whenever there are primes p < q < 2N with
@@ -97,8 +101,9 @@ sources:
       classification, "(G) implies tight", is a special case of it, reproved
       here in Lean. Theorem 2.3 is an equivalence for one replaced speed. The
       paper names a converse under a bound on the number of accelerated
-      runners as open; the classification adds such a converse, for
-      29 r <= N.
+      runners as open. Besson proved it for doublings and for the uniform
+      multiplier 3 (sources below); the classification gives it for
+      arbitrary multipliers when 29 r <= N (version 1: 256 r <= N).
   - title: "Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds"
     authors: ["Yuhan Zhang"]
     id: "https://arxiv.org/abs/2608.13599v3"
@@ -133,6 +138,65 @@ sources:
       not verified by us. Corollary G1.1, proved in Lean, settles Question 8.4
       for every N. The prime reflection theorem is a non-strict relative of
       the two-prime criterion.
+  - title: "A converse to the Goddyn-Wong acceleration theorem for tight instances of the lonely runner conjecture"
+    authors: ["Robin Pierre Arthur Besson"]
+    id: "https://doi.org/10.5281/zenodo.21339534"
+    type: "preprint"
+    location: "Main theorem (13 July 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the converse of Goddyn-Wong Theorem 3.1 when every acceleration
+      is a doubling of a speed above 2n/3. The classification covers
+      arbitrary multipliers k with 2 k d < N, but only when 29 r <= N; the
+      two results overlap for doublings in that range. Not used in the proof.
+  - title: "A converse to the Goddyn-Wong acceleration theorem, II: uniform multipliers, prime-power witnesses, and the window [n,2n]"
+    authors: ["Robin Besson"]
+    id: "https://doi.org/10.5281/zenodo.21393876"
+    type: "preprint"
+    location: "Main theorems (16 July 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the converse for the uniform multiplier 3, and characterizes
+      equality when speeds above 2n/3 are deleted and speeds from [n, 2n]
+      inserted. Overlaps the classification for those edits when
+      29 r <= N. Not used in the proof.
+  - title: "Deletions, replacements and rescaled blocks in the lonely runner problem: Lean-verified results and an exact census"
+    authors: ["Yancheng Jason Peng"]
+    id: "https://doi.org/10.5281/zenodo.24363090"
+    type: "preprint"
+    location: "Version 1 (19 November 2026), answers to Zhang's questions"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Answers Zhang's questions for a fixed number k of replacements: strict
+      witnesses for one deletion, a speed bound for two deletions, and a
+      polynomial bound on decisive insertions for each fixed k. The
+      classification bears on the same questions when 29 r <= N, including
+      r growing with N. Not used in the proof.
+  - title: "Deleting speeds from {1,...,N} and adding large ones: the bound 1/N, and two deleted speeds larger than N/2"
+    authors: ["Vico Bonfioli"]
+    id: "https://doi.org/10.5281/zenodo.24531062"
+    type: "preprint"
+    location: "Version 1.0.1 (25 November 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Two-edit results near loneliness 1/N, including that replacing two
+      coprime speeds in (N/2, N] by speeds above N is never tight. Overlaps
+      the case r = 2 of the classification. Not used in the proof.
+  - title: "A quadratic speed bound for two-entry Lonely Runner modifications"
+    authors: ["Yongxian Zhang"]
+    id: "https://doi.org/10.5281/zenodo.24567477"
+    type: "preprint"
+    location: "Version 1.0.0 (26 November 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      For two replacements and n >= 5, a configuration with loneliness at
+      most 1/n has maximum speed at most 130 (n - 1)^2. Related to the case
+      r = 2. Not used in the proof.
   - title: "Coprime mappings and lonely runners"
     authors: ["Tom Bohman", "Fei Peng"]
     id: "https://arxiv.org/abs/2109.09860"
@@ -275,11 +339,22 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    No human peer review and no registry review of this candidate. The
-    compared statement differs from version 1 only in the constant (256 to
-    29). Before the proofs were written the statements were tested by exact
-    computation on small cases. The correctness of the proofs rests on the
-    kernel check. VERIFICATION.md records which machine checks were run.
+    No human has reviewed the proofs. Two agent reviews took place, both by
+    Claude sessions separate from those that wrote the proofs. (1) Before the
+    Lean proof of the 29 r <= N strip was finished, one session reviewed the
+    written argument against the one-in-32 modules: local forcing caps, the
+    moment and wheel estimates, the adaptive counting steps, restoration at
+    N = 29, 30, 31, and the rule and level statements. It replayed the
+    numerical certificates with separate Python and C++17 code (18 profiles,
+    1,038,218 endpoints, 270,445 windows, 42,392 prime tests) and found the
+    comparisons consistent. (2) Another session reviewed this package: it
+    compared Challenge.lean with version 1 (only the constant 256 -> 29 and
+    prose differ), scanned the sources for sorry, axioms and native_decide,
+    read the build, kernel and Comparator logs, and checked the metadata.
+    Neither review read the Lean proofs line by line; their correctness
+    rests on the kernel checks recorded in VERIFICATION.md. Before the
+    proofs were written the statements were tested by exact computation on
+    small cases.
 
 alignment:
   namespace: "Reduction"
